@@ -1,13 +1,23 @@
-# Training a new pos-tagger model without a lexicon
+All examples on this page are directly testable with Talismane v1.9.1b
 
-`java -Xmx1G -jar talismane-lang-vx.x.x.jar command=train module=posTagger locale=fr posTagSet=resources/french/frTagset.txt posTaggerModel=resources/french/models/frPosTagger1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-train.conll logConfigFile=resources/conf/log4j.properties posTaggerFeatures=resources/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=resources/french/formats/frenchPosTagFormat.txt`
+<h1>Training a new pos-tagger model without a lexicon</h1>
 
-posTagSet format:
+<pre>
+java -Xmx1G -jar talismane-lang-vx.x.x.jar command=train module=posTagger locale=fr posTagSet=resources/french/frTagset.txt posTaggerModel=resources/french/models/frPosTagger1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-train.conll logConfigFile=resources/conf/log4j.properties posTaggerFeatures=resources/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=resources/french/formats/frenchPosTagFormat.txt
+</pre>
+
+The pos-tag description file contains the full list of pos-tags. Comments begin with a #.
+The first two non-commented lines contain the tagset name and the locale.
+Each further line has the following format:
+
+<pre>
 PosTag	description	OPEN|CLOSED|PUNCTUATION
+</pre>
 
-posTagSet example:
-`
-SPMRL 2013
+Example:
+
+<pre>
+Talismane 2013
 fr
 ADJ	adjectif	OPEN
 ADV	adverbe	OPEN
@@ -17,20 +27,147 @@ NC	nom commun	OPEN
 NPP	nom propre	OPEN
 P	prépostion	CLOSED
 PONCT	ponctuation	PUNCTUATION
-`
+</pre>
 
-inputPatternFile example:
-`\d+\t%TOKEN%\t.*?\t%POSTAG%(\t.*)*`
+An example of a pos-tag description file can be found at:
+
+<ul>
+<li>talismane_lang\resources\french\frTagset.txt</li>
+</ul>
+
+The input pattern file contains a regular expression with placeholders indicating, for each line in the training corpus, the position of the token itself %TOKEN% and the associated pos-tag %POS-TAG%. Example:
+
+<pre>
+\d+\t%TOKEN%\t.*?\t%POSTAG%(\t.*)*
+</pre>
 
 For training, you can choose linear SVMs (linearSVM), maximum entropy (MaxEnt) or perceptron (Perceptron).
 Typically, linearSVM will give the best results, but the model will require a lot more runtime memory. Also, you need to perform a grid search on the epsilon (linearSVMEpsilon) and C (linearSVMCost) parameters to find the best model.
-Values to test are: epsilon = 0.01, 0.1, 0.2, 0.5
+Typical values to test are:
+epsilon = 0.01, 0.1, 0.2, 0.5
 cost = 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0
 
 Typical training setups:
 algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1
-algorithm=Maxent iterations=100 cutoff=1
+algorithm=Maxent iterations=200 cutoff=1
 
 Note that cutoff gives the number of times a features must appear to be included in the model.
 For a small corpus, always use 1. For larger corpora, test with values of 1, 2, 5, 10.
 
+The various possible training parameters can be evaluated against a default configuration of your choice, as described below under evaluation.
+
+<h1>Training a new pos-tagger model with a lexicon</h1>
+
+Many of the feature types included with Talismane rely on a lexicon to extract information.
+
+You can train the Talismane pos-tagger using one or more lexicons, in a given order.
+
+Order is important for some features which extract information from only one lexical entry (e,g the Gender feature, giving the grammatical gender found on the first entry of a certain lexical form), whereas for other features it is not important (e.g. the LexiconPosTag feature, giving "true" if any entry in any lexicon corresponds to the PosTag provided).
+
+For now, lexicons must contain exactly 1 entry per line.
+There can be many lexical entries for the same grapheme. They can differ on one or more lexical attributes, including the lemma, grammatical category, and morphological features such as grammatical case, gender, number etc.
+Entries are read using a lexicon input regex file.
+Entries are mapped to pos-tags using a pos-tag mapping file.
+
+The lexicon input regex file gives a list of regular expressions describing how to extract each lexical attribute from the line.
+The format is as follows:
+<pre>
+AttributeName	regular expression
+</pre>
+
+The attribute name can be any one of:
+Word, Lemma, LemmaComplement, Category, SubCategory, Morphology, Gender, Number, Person, Tense, Mood, Aspect, Case, PossessorNumber  
+
+Additional ad-hoc attributes can also be defined, and are accessible via special features for ad-hoc attributes that take the attribute name
+After the attribute name, the user can optionally indicate the capturing group that identifies the attribute value (default is 1), and whether or not the remaining regular expressions for this attribute name should be tested, which would allow multiple values for the same attribute on the same entry (default is false). This information is entered in parentheses after the attribute name, e.g.:
+
+<pre>
+Tense(group=2,stop=false)	^[^\t]+\t([^\t]*\t){5}[^\t\_]*(P)
+</pre>
+
+Examples of regex files can be found in:
+
+<ul>
+<li>talismane_lang\resources\french\lexicons\glaff-1.2.1_regex.txt</li>
+<li>talismane_lang\resources\french\lexicons\lefff-ext-3.2_regex.txt</li>
+<li>talismane_lang\resources\french\lexicons\TalismaneFrClosed_regex.txt</li>
+</ul>
+
+The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon.
+The pos-tag mapping file has the following format:
+The first line gives a tab-delimited list of lexical attributes
+The following lines give possible values for these attributes, followed by a pos-tag (all tab-delimited).
+Examples can be found in:
+
+<ul>
+<li>talismane_lang\resources\french\lexicons\glaff-1.2.1_PosTagMap.txt</li>
+<li>talismane_lang\resources\french\lexicons\lefff-ext-3.2_PosTagMap.txt</li>
+</ul>
+
+If not pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
+
+All of the lexicons are described in a single lexicon definition file. This file must be located in the same directory as the lexicons and their various description files.
+This file contains the following information:
+
+<ul>
+<li><b>lexicons</b>: comma-delimited list of lexicon names, indicating how each lexicon will be referred to within Talismane</li>
+<li><b><i>lexiconName</i>.file</b>: the file containing the actual lexicon, assumed to be contained in the same directory as the properties file.
+The lexicon file structure is described in {@link LexiconFile}.</li>
+<li><b><i>lexiconName</i>.regex</b>: the file containing the various regex patterns used to extract lexical attributes from the lexicon,
+as described in {@link RegexLexicalEntryReader}.</li>
+<li><b><i>lexiconName</i>.posTagMap</b>: optional - the file containing the PosTagMap for the lexicon, as described in {@link DefaultPosTagMapper}.</li>
+<li><b><i>lexiconName</i>.categories</b>: optional - if included, limits the categories that will be loaded to this list.</li>
+<li><b><i>lexiconName</i>.exclusions</b>: optional - if included, reads a set of exclusions from an exclusion file,
+where the first row is the list of tab-delimited attribute names to be examined, and the remaining rows are attribute values.
+If for a given entry all values match, the entry is excluded.</li>
+</ul>
+
+Example:
+
+<pre>
+lexicons=TalismaneFrClosed,GlaffB,LefffB
+TalismaneFrClosed.file=TalismaneFrClosed.txt
+TalismaneFrClosed.regex=TalismaneFrClosed_regex.txt
+GlaffB.file=glaff-1.2.1_lettreB.txt
+GlaffB.regex=glaff-1.2.1_regex.txt
+GlaffB.PosTagMap=glaff-1.2.1_PosTagMap.txt
+GlaffB.categories=N,V,A,R
+LefffB.file=lefff-ext-3.2_lettreB.txt
+LefffB.regex=lefff-ext-3.2_regex.txt
+LefffB.posTagMap=lefff-ext-3.2_PosTagMap.txt
+LefffB.exclusions=lefff-ext-3.2_exclusions.txt
+LefffB.categories=adj,adv,auxAvoir,auxEtre,nc,np,v
+</pre>
+
+Using lexicons in Talismane is a three step process:
+
+<ol>
+<li>Define the lexicons in various files as per above</li>
+<li>Serialize the lexicons based on a lexicon definition file, which generates a single serialized lexicon file</li>
+<li>Indicate this file to Talismane when training using lexicon=blahDiBlah.zip</li>
+</ol>
+ 
+The command line for serializing is:
+
+<pre>
+java -Xmx1G -jar com.joliciel.talismane.lexicon.LexiconSerializer lexiconProps=../talismane_lang/resources/french/lexicons/lexicons_fr.txt outFile=../talismane_lang/data/french/lexicons/lexicons_fr.zip posTagSet=../talismane_lang/resources/french/frTagset.txt
+</pre>
+ 
+The command line for training becomes:
+<pre>
+java -Xmx1G -jar talismane-lang-vx.x.x.jar command=train module=posTagger locale=fr posTagSet=resources/french/frTagset.txt posTaggerModel=resources/french/models/frPosTaggerLex1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-train.conll logConfigFile=resources/conf/log4j.properties posTaggerFeatures=resources/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=resources/french/formats/frenchPosTagFormat.txt
+</pre>
+
+<h1>Evaluating a pos-tagger model with or without a lexicon</h1>
+
+The command line for evaluation is:
+
+<pre>
+java -Xmx1G -jar talismane-lang-vx.x.x.jar command=evaluate module=posTagger posTagSet=resources/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-test.conll lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=resources/conf/log4j.properties inputPatternFile=resources/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
+</pre>
+
+After evaluation, the output directory specified in outDir will contain a confusion matrix files (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
+
+<h1>Analysing a new file</h1>
+You cannot analyse raw text without first generating a sentence detector and tokeniser. These can be regex based, or you can train models to perform sentence detection and tokenisation.
+A separate wiki page shows how to construct regex based sentence detectors and tokenisers.
