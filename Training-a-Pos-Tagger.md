@@ -1,9 +1,15 @@
-All examples on this page are directly testable with Talismane v1.9.1b
+All examples on this page are directly testable with Talismane v2.0.0b.
+
+Before starting, download (or build) this release at:
+
+https://github.com/urieli/talismane/releases/download/v2.0.0b/talismane-core-2.0.0b.zip
+
+Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
 
 <h1>Training a new pos-tagger model without a lexicon</h1>
 
 <pre>
-java -Xmx1G -jar talismane-lang-vx.x.x.jar command=train module=posTagger locale=fr posTagSet=resources/french/frTagset.txt posTaggerModel=resources/french/models/frPosTagger1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-train.conll logConfigFile=resources/conf/log4j.properties posTaggerFeatures=resources/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=resources/french/formats/frenchPosTagFormat.txt
+java -Xmx1G -jar talismane-lang-2.0.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt
 </pre>
 
 The pos-tag description file contains the full list of pos-tags. Comments begin with a #.
@@ -32,7 +38,7 @@ PONCT	ponctuation	PUNCTUATION
 An example of a pos-tag description file can be found at:
 
 <ul>
-<li>talismane_lang\resources\french\frTagset.txt</li>
+<li>[examples/french/frTagset.txt](https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/frTagset.txt)</li>
 </ul>
 
 The input pattern file contains a regular expression with placeholders indicating, for each line in the training corpus, the position of the token itself %TOKEN% and the associated pos-tag %POS-TAG%. Example:
@@ -42,14 +48,19 @@ The input pattern file contains a regular expression with placeholders indicatin
 </pre>
 
 For training, you can choose linear SVMs (linearSVM), maximum entropy (MaxEnt) or perceptron (Perceptron).
-Typically, linearSVM will give the best results, but the model will require a lot more runtime memory. Also, you need to perform a grid search on the epsilon (linearSVMEpsilon) and C (linearSVMCost) parameters to find the best model.
+Typically, linearSVM will give the best results, but the model will require a lot more runtime memory. Also, you need to perform a grid search on the epsilon (linearSVMEpsilon) and C (linearSVMCost) parameters to find the best model, by testing each possible combination of these on an evaluation corpus (see evaluating below).
+
 Typical values to test are:
-epsilon = 0.01, 0.1, 0.2, 0.5
-cost = 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0
+<ul>
+<li>epsilon = 0.01, 0.1, 0.2, 0.5</li>
+<li>cost = 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0</li>
+</ul>
 
 Typical training setups:
+<pre>
 algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1
 algorithm=Maxent iterations=200 cutoff=1
+</pre>
 
 Note that cutoff gives the number of times a features must appear to be included in the model.
 For a small corpus, always use 1. For larger corpora, test with values of 1, 2, 5, 10.
@@ -88,9 +99,9 @@ Tense(group=2,stop=false)	^[^\t]+\t([^\t]*\t){5}[^\t\_]*(P)
 Examples of regex files can be found in:
 
 <ul>
-<li>talismane_lang\resources\french\lexicons\glaff-1.2.1_regex.txt</li>
-<li>talismane_lang\resources\french\lexicons\lefff-ext-3.2_regex.txt</li>
-<li>talismane_lang\resources\french\lexicons\TalismaneFrClosed_regex.txt</li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/TalismaneFrClosed_regex.txt">examples/french/lexicons/TalismaneFrClosed_regex.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/glaff-1.2.1_regex.txt">examples/french/lexicons/glaff-1.2.1_regex.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/lefff-ext-3.2_regex.txt">examples/french/lexicons/lefff-ext-3.2_regex.txt</a></li>
 </ul>
 
 The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon.
@@ -100,8 +111,8 @@ The following lines give possible values for these attributes, followed by a pos
 Examples can be found in:
 
 <ul>
-<li>talismane_lang\resources\french\lexicons\glaff-1.2.1_PosTagMap.txt</li>
-<li>talismane_lang\resources\french\lexicons\lefff-ext-3.2_PosTagMap.txt</li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/glaff-1.2.1_posTagMap.txt">examples/french/lexicons/glaff-1.2.1_posTagMap.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
 </ul>
 
 If not pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
@@ -120,23 +131,25 @@ as described in {@link RegexLexicalEntryReader}.</li>
 <li><b><i>lexiconName</i>.exclusions</b>: optional - if included, reads a set of exclusions from an exclusion file,
 where the first row is the list of tab-delimited attribute names to be examined, and the remaining rows are attribute values.
 If for a given entry all values match, the entry is excluded.</li>
+<li><b><i>lexiconName</i>.encoding</b>: the encoding used to read configuration files. If not supplied, the default encoding will be used. Note that the encoding for the actual lexicon files can be overridden in the lexicon properties file.</li>
 </ul>
 
 Example:
 
 <pre>
-lexicons=TalismaneFrClosed,GlaffB,LefffB
+lexicons=TalismaneFrClosed,GlaffD,LefffD
 TalismaneFrClosed.file=TalismaneFrClosed.txt
 TalismaneFrClosed.regex=TalismaneFrClosed_regex.txt
-GlaffB.file=glaff-1.2.1_lettreB.txt
-GlaffB.regex=glaff-1.2.1_regex.txt
-GlaffB.PosTagMap=glaff-1.2.1_PosTagMap.txt
-GlaffB.categories=N,V,A,R
-LefffB.file=lefff-ext-3.2_lettreB.txt
-LefffB.regex=lefff-ext-3.2_regex.txt
-LefffB.posTagMap=lefff-ext-3.2_PosTagMap.txt
-LefffB.exclusions=lefff-ext-3.2_exclusions.txt
-LefffB.categories=adj,adv,auxAvoir,auxEtre,nc,np,v
+GlaffD.file=glaff-1.2.1_letterD.txt
+GlaffD.regex=glaff-1.2.1_regex.txt
+GlaffD.posTagMap=glaff-1.2.1_posTagMap.txt
+GlaffD.categories=N,V,A,R
+LefffD.file=lefff-ext-3.2_letterD.txt
+LefffD.regex=lefff-ext-3.2_regex.txt
+LefffD.posTagMap=lefff-ext-3.2_posTagMap.txt
+LefffD.exclusions=lefff-ext-3.2_exclusions.txt
+LefffD.categories=adj,adv,advneg,auxAvoir,auxEtre,nc,np,v
+LefffD.encoding=Cp1252
 </pre>
 
 Using lexicons in Talismane is a three step process:
@@ -150,20 +163,22 @@ Using lexicons in Talismane is a three step process:
 The command line for serializing is:
 
 <pre>
-java -Xmx1G -jar com.joliciel.talismane.lexicon.LexiconSerializer lexiconProps=../talismane_lang/resources/french/lexicons/lexicons_fr.txt outFile=../talismane_lang/data/french/lexicons/lexicons_fr.zip posTagSet=../talismane_lang/resources/french/frTagset.txt
+java -Xmx1G -jar talismane-core-2.0.0b.jar command=serializeLexicon lexiconProps=examples/french/lexicons/lexicons_fr.txt outFile=data/french/lexicons/lexicons_fr.zip posTagSet=examples/french/frTagset.txt encoding=UTF8 logConfigFile=examples/conf/log4j.properties
 </pre>
  
 The command line for training becomes:
 <pre>
-java -Xmx1G -jar talismane-lang-vx.x.x.jar command=train module=posTagger locale=fr posTagSet=resources/french/frTagset.txt posTaggerModel=resources/french/models/frPosTaggerLex1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-train.conll logConfigFile=resources/conf/log4j.properties posTaggerFeatures=resources/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=resources/french/formats/frenchPosTagFormat.txt
+java -Xmx1G -jar talismane-lang-2.0.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt
 </pre>
 
 <h1>Evaluating a pos-tagger model with or without a lexicon</h1>
 
+After you've trained a model, you probably want to evaluate it.
+
 The command line for evaluation is:
 
 <pre>
-java -Xmx1G -jar talismane-lang-vx.x.x.jar command=evaluate module=posTagger posTagSet=resources/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=resources/french/corpus/frWikiDisc_v1.0-test.conll lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=resources/conf/log4j.properties inputPatternFile=resources/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
+java -Xmx1G -jar talismane-lang-2.0.0b.jar command=evaluate module=posTagger posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-test.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties inputPatternFile=examples/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
 </pre>
 
 After evaluation, the output directory specified in outDir will contain a confusion matrix files (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
