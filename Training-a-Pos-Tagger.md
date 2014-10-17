@@ -6,7 +6,7 @@ https://github.com/urieli/talismane/releases/download/v2.0.0b/talismane-core-2.0
 
 Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
 
-<h1>Training a new pos-tagger model without a lexicon</h1>
+<h2>Training a new pos-tagger model without a lexicon</h2>
 
 <pre>
 java -Xmx1G -jar talismane-lang-2.0.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt
@@ -67,7 +67,7 @@ For a small corpus, always use 1. For larger corpora, test with values of 1, 2, 
 
 The various possible training parameters can be evaluated against a default configuration of your choice, as described below under evaluation.
 
-<h1>Training a new pos-tagger model with a lexicon</h1>
+<h2>Training a new pos-tagger model with a lexicon</h2>
 
 Many of the feature types included with Talismane rely on a lexicon to extract information.
 
@@ -171,7 +171,7 @@ The command line for training becomes:
 java -Xmx1G -jar talismane-lang-2.0.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt
 </pre>
 
-<h1>Evaluating a pos-tagger model with or without a lexicon</h1>
+<h2>Evaluating a pos-tagger model with or without a lexicon</h2>
 
 After you've trained a model, you probably want to evaluate it.
 
@@ -183,6 +183,6 @@ java -Xmx1G -jar talismane-lang-2.0.0b.jar command=evaluate module=posTagger pos
 
 After evaluation, the output directory specified in outDir will contain a confusion matrix files (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
 
-<h1>Analysing a new file</h1>
+<h2>Analysing a new file</h2>
 You cannot analyse raw text without first generating a sentence detector and tokeniser. These can be regex based, or you can train models to perform sentence detection and tokenisation.
 A separate wiki page shows how to construct regex based sentence detectors and tokenisers.
