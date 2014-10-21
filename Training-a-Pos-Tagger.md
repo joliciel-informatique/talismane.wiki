@@ -73,7 +73,7 @@ Many of the feature types included with Talismane rely on a lexicon to extract i
 
 You can train the Talismane pos-tagger using one or more lexicons, in a given order.
 
-Order is important for some features which extract information from only one lexical entry (e,g the Gender feature, giving the grammatical gender found on the first entry of a certain lexical form), whereas for other features it is not important (e.g. the LexiconPosTag feature, giving "true" if any entry in any lexicon corresponds to the PosTag provided).
+Order is important for some features which extract information from only one lexical entry (e.g. the Lemma feature, giving the lemma from first entry of a certain lexical form), whereas for other features it is not important (e.g. the LexiconPosTag feature, giving "true" if any entry in any lexicon corresponds to the PosTag provided).
 
 For now, lexicons must contain exactly 1 entry per line.
 There can be many lexical entries for the same grapheme. They can differ on one or more lexical attributes, including the lemma, grammatical category, and morphological features such as grammatical case, gender, number etc.
@@ -89,14 +89,21 @@ AttributeName	regular expression
 The attribute name can be any one of:
 Word, Lemma, LemmaComplement, Category, SubCategory, Morphology, Gender, Number, Person, Tense, Mood, Aspect, Case, PossessorNumber  
 
-Additional ad-hoc attributes can also be defined, and are accessible via special features for ad-hoc attributes that take the attribute name
-After the attribute name, the user can optionally indicate the capturing group that identifies the attribute value (default is 1), and whether or not the remaining regular expressions for this attribute name should be tested, which would allow multiple values for the same attribute on the same entry (default is false). This information is entered in parentheses after the attribute name, e.g.:
+Additional ad-hoc attributes can also be defined, and are accessible via special features for ad-hoc attributes that take the attribute name.
+
+After the attribute name, the user can optionally indicate the capturing group that identifies the attribute value (default is 1), and whether or not the remaining regular expressions for this attribute name should be tested, which would allow multiple values for the same attribute on the same entry (default is false). For example, the following two entries tell Talismane to extract the attribute from the second group (second parentheses in the regex), and that a given entry could have both P and F listed as verb tenses.
 
 <pre>
 Tense(group=2,stop=false)	^[^\t]+\t([^\t]*\t){5}[^\t\_]*(P)
+Tense(group=2,stop=false)	^[^\t]+\t([^\t]*\t){5}[^\t\_]*(F)
 </pre>
 
-Examples of regex files can be found in:
+Finally, it is possible to indicate a replacement attribute value different from the value indicated by the capturing group, by adding another tab-delimited column. For example, in the following case, the attribute value will be "ai" instead of "i":
+<pre>
+SubCategory	^[^\|]+\|Da....(i)	ai
+</pre>
+
+Complete examples of regex files can be found in:
 
 <ul>
 <li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/TalismaneFrClosed_regex.txt">examples/french/lexicons/TalismaneFrClosed_regex.txt</a></li>
@@ -106,8 +113,10 @@ Examples of regex files can be found in:
 
 The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon.
 The pos-tag mapping file has the following format:
-The first line gives a tab-delimited list of lexical attributes
+
+The first line gives a tab-delimited list of lexical attribute names.
 The following lines give possible values for these attributes, followed by a pos-tag (all tab-delimited).
+
 Examples can be found in:
 
 <ul>
@@ -115,18 +124,16 @@ Examples can be found in:
 <li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
 </ul>
 
-If not pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
+If no pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
 
 All of the lexicons are described in a single lexicon definition file. This file must be located in the same directory as the lexicons and their various description files.
 This file contains the following information:
 
 <ul>
 <li><b>lexicons</b>: comma-delimited list of lexicon names, indicating how each lexicon will be referred to within Talismane</li>
-<li><b><i>lexiconName</i>.file</b>: the file containing the actual lexicon, assumed to be contained in the same directory as the properties file.
-The lexicon file structure is described in {@link LexiconFile}.</li>
-<li><b><i>lexiconName</i>.regex</b>: the file containing the various regex patterns used to extract lexical attributes from the lexicon,
-as described in {@link RegexLexicalEntryReader}.</li>
-<li><b><i>lexiconName</i>.posTagMap</b>: optional - the file containing the PosTagMap for the lexicon, as described in {@link DefaultPosTagMapper}.</li>
+<li><b><i>lexiconName</i>.file</b>: the file containing the actual lexicon, assumed to be contained in the same directory as the properties file.</li>
+<li><b><i>lexiconName</i>.regex</b>: the file containing the various regex patterns used to extract lexical attributes from the lexicon, as described above.</li>
+<li><b><i>lexiconName</i>.posTagMap</b>: optional - the file containing the PosTagMap for the lexicon, as described above.</li>
 <li><b><i>lexiconName</i>.categories</b>: optional - if included, limits the categories that will be loaded to this list.</li>
 <li><b><i>lexiconName</i>.exclusions</b>: optional - if included, reads a set of exclusions from an exclusion file,
 where the first row is the list of tab-delimited attribute names to be examined, and the remaining rows are attribute values.
@@ -181,7 +188,7 @@ The command line for evaluation is:
 java -Xmx1G -jar talismane-lang-2.0.0b.jar command=evaluate module=posTagger posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-test.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties inputPatternFile=examples/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
 </pre>
 
-After evaluation, the output directory specified in outDir will contain a confusion matrix files (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
+After evaluation, the output directory specified in outDir will contain a confusion matrix file (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
 
 <h2>Analysing a new file</h2>
 You cannot analyse raw text without first generating a sentence detector and tokeniser. These can be regex based, or you can train models to perform sentence detection and tokenisation.
