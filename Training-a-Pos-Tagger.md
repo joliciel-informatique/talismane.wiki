@@ -38,7 +38,7 @@ PONCT	ponctuation	PUNCTUATION
 An example of a pos-tag description file can be found at:
 
 <ul>
-<li>[examples/french/frTagset.txt](https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/frTagset.txt)</li>
+<li><a href="https://github.com/urieli/talismane/blob/master/talismane_lang/examples/french/frTagset.txt">examples/french/frTagset.txt</a></li>
 </ul>
 
 The input pattern file contains a regular expression with placeholders indicating, for each line in the training corpus, the position of the token itself %TOKEN% and the associated pos-tag %POS-TAG%. Example:
