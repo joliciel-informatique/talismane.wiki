@@ -15,8 +15,15 @@ This language pack needs to remain zipped.
 Place it in the same directory where you unzipped Talismane (the one containing JAR files).
 
 <h2>Prerequisites</h2>
-PostgreSQL 9.0+
-Java 1.7+
+
+<ul>
+<li>PostgreSQL 9.0+</li>
+<li>Java 1.7+</li>
+</ul>
+
+The SQL schema can be found at:
+
+https://raw.githubusercontent.com/urieli/talismane/master/talismane_term_extractor/sql/terms_schema.sql
 
 <h2>Syntax analysis</h2>
 
