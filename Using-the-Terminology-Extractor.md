@@ -27,9 +27,19 @@ https://raw.githubusercontent.com/urieli/talismane/master/talismane_term_extract
 
 <h2>Syntax analysis</h2>
 
+<pre>
+java -Xmx1G -jar talismane-core-2.2.0b.jar languagePack=frenchLanguagePack-2.1.1b.zip command=analyse inFile=input/termTest.txt outFile=output/termTest.tal builtInTemplate=with_location inputEncoding=Cp1252 outputEncoding=UTF8
+</pre>
+
 <h2>Terminology extraction</h2>
+
+<pre>
+java -Xmx1G -jar talismane-term-extractor-2.2.0b.jar command=extract inFile=output/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
+</pre>
 
 <h2>Terminology viewing and selection</h2>
 
-
+<pre>
+java -Xmx500M -jar talismane-term-viewer-2.2.0b.jar
+</pre>
 
