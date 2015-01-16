@@ -1,15 +1,15 @@
-All examples on this page are directly testable with Talismane v2.2.0b.
+All examples on this page are directly testable with Talismane v2.2.1b.
 
 Before starting, download (or build) this release at:
 
-https://github.com/urieli/talismane/releases/download/v2.2.0b/talismane-2.2.0b.zip
+https://github.com/urieli/talismane/releases/download/v2.2.1b/talismane-2.2.1b.zip
 
 Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
 
 <h2>Training a new pos-tagger model without a lexicon</h2>
 
 <pre>
-java -Xmx1G -jar talismane-core-2.2.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt tokenSequenceFilters=examples/french/filters/tokenSequenceFilters.txt tokenFilters=examples/french/filters/tokenFilters.txt
+java -Xmx1G -jar talismane-core-2.2.1b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5 cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt tokenSequenceFilters=examples/french/filters/tokenSequenceFilters.txt tokenFilters=examples/french/filters/tokenFilters.txt
 </pre>
 
 The pos-tag description file contains the full list of pos-tags. Comments begin with a #.
@@ -186,17 +186,17 @@ Using lexicons in Talismane is a three step process:
 The command line for serializing is:
 
 <pre>
-java -Xmx1G -jar talismane-core-2.2.0b.jar command=serializeLexicon lexiconProps=examples/french/lexicons/lexicons_fr.txt outFile=data/french/lexicons/lexicons_fr.zip posTagSet=examples/french/frTagset.txt encoding=UTF8 logConfigFile=examples/conf/log4j.properties
+java -Xmx1G -jar talismane-core-2.2.1b.jar command=serializeLexicon lexiconProps=examples/french/lexicons/lexicons_fr.txt outFile=data/french/lexicons/lexicons_fr.zip posTagSet=examples/french/frTagset.txt encoding=UTF8 logConfigFile=examples/conf/log4j.properties
 </pre>
 
 You can make sure the lexicon serialized correctly using the following command (obviously replacing the wordlist by something appropriate for your lexicons):
 <pre>
-java -Xmx1G -jar talismane-core-2.2.0b.jar command=testLexicon lexicon=data/french/lexicons/lexicons_fr.zip  words=à,dommage,drainer,dites,que logConfigFile=examples/conf/log4j.properties
+java -Xmx1G -jar talismane-core-2.2.1b.jar command=testLexicon lexicon=data/french/lexicons/lexicons_fr.zip  words=à,dommage,drainer,dites,que logConfigFile=examples/conf/log4j.properties
 </pre>
 
 The command line for training becomes:
 <pre>
-java -Xmx1G -jar talismane-core-2.2.0b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt tokenSequenceFilters=examples/french/filters/tokenSequenceFilters.txt tokenFilters=examples/french/filters/tokenFilters.txt
+java -Xmx1G -jar talismane-core-2.2.1b.jar command=train module=posTagger locale=fr posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-train.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties posTaggerFeatures=examples/french/features/posTagger_fr_baseline.txt algorithm=LinearSVM linearSVMEpsilon=0.2 linearSVMCost=0.5  cutoff=1 inputPatternFile=examples/french/formats/frenchPosTagFormat.txt tokenSequenceFilters=examples/french/filters/tokenSequenceFilters.txt tokenFilters=examples/french/filters/tokenFilters.txt
 </pre>
 
 <h2>Evaluating a pos-tagger model with or without a lexicon</h2>
@@ -207,7 +207,7 @@ Note that when evaluating, the filters applied when training the model are autom
 The command line for evaluation is:
 
 <pre>
-java -Xmx1G -jar talismane-core-2.2.0b.jar command=evaluate module=posTagger posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-test.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties inputPatternFile=examples/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
+java -Xmx1G -jar talismane-core-2.2.1b.jar command=evaluate module=posTagger posTagSet=examples/french/frTagset.txt posTaggerModel=data/french/models/frPosTaggerLex1.zip inFile=examples/french/corpus/frWikiDisc_v1.0-test.conll encoding=UTF8 lexicon=data/french/lexicons/lexicons_fr.zip logConfigFile=examples/conf/log4j.properties inputPatternFile=examples/french/formats/frenchPosTagFormat.txt outDir=data/french/evalLex suffix=_lex1
 </pre>
 
 After evaluation, the output directory specified in outDir will contain a confusion matrix file (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
