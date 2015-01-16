@@ -2,5 +2,20 @@
 
 This wiki is meant to provide additional information and how-tos for certain tasks imperfectly described in the [Talismane documentation](http://urieli.github.io/talismane/). Much more detailed information about Talismane can also be found in [Assaf Urieli](http://w3.erss.univ-tlse2.fr/index.jsp?perso=urieli)'s PhD thesis. 
 
-Topics:
+<h2>Quick Start</h2>
+To analyse a text file in French, download the latest Talismane release at:
+https://github.com/urieli/talismane/releases
+
+You need two files:
+<ul>
+<li>talismane-X.X.X.zip</li>
+<li>frenchLanguagePackvX.X.X.zip</li>
+</ul>
+
+The command is then:
+<pre>
+java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.zip command=analyse encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
+</pre>
+
+<h2>Topics</h2>
 * [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
