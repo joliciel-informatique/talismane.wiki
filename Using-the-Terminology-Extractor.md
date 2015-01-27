@@ -1,18 +1,7 @@
 The Talismane Terminology Extractor is currently only available for French.
 Efforts are underway to make it more generic so it can apply to any language.
 
-All examples on this page are directly testable with the latest Talismane release.
-Before starting, download (or build) the latest release at the releases page:
-
-https://github.com/urieli/talismane/releases/
-
-On the latest release, click on the <b>talismane-X.X.Xb.zip</b> asset to download it to your hard drive.
-Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
-
-You will also need the French language pack, which is in the <b>frenchLanguagePack-X.X.Xb.zip</b> asset.
-
-This language pack needs to remain zipped.
-Place it in the same directory where you unzipped Talismane (the one containing JAR files).
+Before beginning, make sure you follow the instructions in [[Setup]].
 
 <h2>Prerequisites</h2>
 
