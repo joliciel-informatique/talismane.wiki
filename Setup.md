@@ -7,3 +7,5 @@ On the latest release, click on the <b>talismane-X.X.Xb.zip</b> asset to downloa
 You will probably also need a language pack for the language you wish to analyse. Currently available languages include English and French. For exmaple, if you wish to analyse French text, you will need the French language pack, which is in the <b>frenchLanguagePack-X.X.Xb.zip</b> asset on the releases page.
 
 This language pack needs to remain zipped. Place it in the same directory where you unzipped Talismane (the one containing JAR files).
+
+All examples in this wiki assume you have navigated to the directory into which Talismane has been unzipped.
