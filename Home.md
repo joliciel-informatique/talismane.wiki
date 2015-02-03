@@ -23,3 +23,4 @@ java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.
 * [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
 * [[Using the Terminology Extractor|Using-the-Terminology-Extractor]]
 * [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
+* [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
