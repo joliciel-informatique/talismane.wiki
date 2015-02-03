@@ -1,10 +1,4 @@
-All examples on this page are directly testable with the latest Talismane release.
-Before starting, download (or build) the latest release at the releases page:
-
-https://github.com/urieli/talismane/releases/
-
-On the latest release, click on the <b>talismane-X.X.Xb.zip</b> asset to download it to your hard drive.
-Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
+Before beginning, make sure you follow the instructions in [[Setup]].
 
 <h2>Training a new pos-tagger model without a lexicon</h2>
 
