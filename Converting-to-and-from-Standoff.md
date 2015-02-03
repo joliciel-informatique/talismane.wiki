@@ -2,7 +2,7 @@ If you are annotating or correcting a corpus with tools such as [Brat](http://br
 
 Before beginning, make sure you follow the instructions in [[Setup]].
 
-We will base our examples on the French example corpus, but it should be fairly straightforward to adapt them to other languages and corpora.
+We will base our examples on the French example corpus, but it should be fairly straightforward to adapt them to other languages and corpora, by generating a language pack for your language, with, a minima, a tagset and a dependency arc set. See https://github.com/urieli/talismane/tree/master/talismane_core/languagePacks/frenchLanguagePack for an example.
 
 You can then perform the following steps:
 <UL>
