@@ -85,7 +85,7 @@ Once syntax analysis is complete, you can procede to terminology extraction. Dur
 The command for terminology extraction is as follows.
 
 <pre>
-java -Xmx1G -jar talismane-term-extractor-X.X.Xb.jar command=extract inFile=analysis/project1/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
+java -Xmx1G -jar talismane-term-extractor-X.X.Xb.jar command=extract languagePack=frenchLanguagePack-X.X.Xb.zip inFile=analysis/project1/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
 </pre>
 
 Options:
