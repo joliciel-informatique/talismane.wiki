@@ -14,6 +14,8 @@ You need two files:
 <li>frenchLanguagePackvX.X.X.zip</li>
 </ul>
 
+Unzip the file talismane-X.X.X.zip, but not frenchLanguagePackvX.X.X.zip, which you must copy into the folder where talismane-X.X.X.zip was unzipped.
+
 The command is then:
 <pre>
 java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.zip command=analyse encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
