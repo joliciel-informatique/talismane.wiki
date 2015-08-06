@@ -15,7 +15,7 @@ Now, navigate to the directory <tt>examples/clientServer</tt>.
 In this directory, you'll find the sample client file TalismaneClient.java.
 You may also view it at:
 
-https://github.com/urieli/talismane/blob/master/talismane_core/examples/clientServer/TalismaneClient.java
+https://github.com/urieli/talismane/blob/master/examples/clientServer/TalismaneClient.java
 
 Note in this client that the characters added (\f\f\f) tell Talismane to perform the analysis immediately: otherwise, it waits for a certain number of characters in the input stream before beginning the analysis, in order to be able to apply any filters.
 
