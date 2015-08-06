@@ -32,7 +32,7 @@ PONCT	ponctuation	PUNCTUATION
 An example of a pos-tag description file can be found at:
 
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/frTagset.txt">examples/french/frTagset.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/frTagset.txt">examples/french/frTagset.txt</a></li>
 </ul>
 
 The input pattern file contains a regular expression with placeholders indicating, for each line in the training corpus, the position of the token itself %TOKEN% and the associated pos-tag %POS-TAG%. Example:
@@ -71,8 +71,8 @@ This example presents two types of filters:
 
 The filter files used can be viewed at:
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/filters/tokenFilters.txt">examples/french/filters/tokenFilters.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/filters/tokenSequenceFilters.txt">examples/french/filters/tokenSequenceFilters.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/filters/tokenFilters.txt">examples/french/filters/tokenFilters.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/filters/tokenSequenceFilters.txt">examples/french/filters/tokenSequenceFilters.txt</a></li>
 </ul>
 
 <h2>Training a new pos-tagger model with a lexicon</h2>
@@ -114,9 +114,9 @@ SubCategory	^[^\|]+\|Da....(i)	ai
 Complete examples of regex files can be found in:
 
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/lexicons/TalismaneFrClosed_regex.txt">examples/french/lexicons/TalismaneFrClosed_regex.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/lexicons/glaff-1.2.1_regex.txt">examples/french/lexicons/glaff-1.2.1_regex.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/lexicons/lefff-ext-3.2_regex.txt">examples/french/lexicons/lefff-ext-3.2_regex.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/TalismaneFrClosed_regex.txt">examples/french/lexicons/TalismaneFrClosed_regex.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/glaff-1.2.1_regex.txt">examples/french/lexicons/glaff-1.2.1_regex.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/lefff-ext-3.2_regex.txt">examples/french/lexicons/lefff-ext-3.2_regex.txt</a></li>
 </ul>
 
 The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon.
@@ -128,8 +128,8 @@ The following lines give possible values for these attributes, followed by a pos
 Examples can be found in:
 
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/lexicons/glaff-1.2.1_posTagMap.txt">examples/french/lexicons/glaff-1.2.1_posTagMap.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/glaff-1.2.1_posTagMap.txt">examples/french/lexicons/glaff-1.2.1_posTagMap.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
 </ul>
 
 If no pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
@@ -214,8 +214,8 @@ We provide two example constraint files, centered around closed-class pos-tags (
 These can be found at:
 
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/features/posTaggerConstraintsClosed_fr.txt">examples/french/features/posTaggerConstraintsClosed_fr.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/talismane_core/examples/french/features/posTaggerConstraints_fr.txt">examples/french/features/posTaggerConstraints_fr.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/features/posTaggerConstraintsClosed_fr.txt">examples/french/features/posTaggerConstraintsClosed_fr.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/features/posTaggerConstraints_fr.txt">examples/french/features/posTaggerConstraints_fr.txt</a></li>
 </ul>
 
 The first file prevents the pos-tagger from assigning a closed-class pos-tag unless the token is listed with this pos-tag in the lexicon. This is useful if you have a fairly full coverage lexicon of closed-class categories. For example, this ruleset would prevent the system from inventing new prepositions.
