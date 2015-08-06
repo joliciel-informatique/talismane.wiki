@@ -26,3 +26,4 @@ java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.
 * [[Using the Terminology Extractor|Using-the-Terminology-Extractor]]
 * [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
 * [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
+* [[Parsing a sentence in Java via the API|Parsing a sentence in Java via the API]]
