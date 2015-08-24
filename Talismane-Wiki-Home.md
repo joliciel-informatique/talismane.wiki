@@ -1,0 +1,44 @@
+![Talismane Logo](https://github.com/urieli/talismane/blob/gh-pages/pics/TalismaneLogo300px.png)
+
+This wiki is meant to provide additional information and how-tos for certain tasks imperfectly described in the [Talismane documentation](http://urieli.github.io/talismane/). Much more detailed information about Talismane can also be found in [Assaf Urieli](http://w3.erss.univ-tlse2.fr/index.jsp?perso=urieli)'s PhD thesis. Little by little, this wiki will become the primary source for Talismane documentation.
+
+<h2>Introduction</h2>
+<p>Talismane is a statistical transition-based dependency parser for natural languages written in Java. Many aspects of Talismane's behaviour can be tuned via the available configuration parameters. Furthermore, Talismane is based on an open, modular architecture, enabling a more advanced user to easily replace and/or extend the various modules, and, if required, to explore and modify the source code. It is distributed under an <a href="http://www.gnu.org/licenses/agpl.html">AGPL open-source license</a> in order to encourage its non-commercial redistribution and adaptation.</p>
+<p>Talismane stands for "Traitement Automatique des Langues par Inférence Statistique Moyennant l'Annotation de Nombreux Exemples" in French, or "Tool for the Analysis of Language, Inferring Statistical Models from the Annotation of Numerous Examples" in English.</p>
+<p>Talismane should be considered as a <b>framework</b> which could potentially be adapted to any natural language. Currently, language packs are available for French, English and Occitan.</p>
+<p>Talismane is a statistical toolset and makes heavy use of a probablistic classifier (currently either Linear SVM, Maximum Entropy or Perceptrons). Linguistic knowledge is incorporated into the system via the selection of features and rules specific to the language being processed.</p>
+<p>The portability offered by Java enables Talismane to function on most operating systems, including Linux, Unix, MacOS and Windows.</p>
+<p>Talismane consists of four main modules which transform a raw unannotated text into a series of syntax dependency trees. It also contains a number of pre-processing and post-processing filters to manage and transform input and output. In sequence, these modules are:</p>
+<ul>
+<li><b>sentence detector</b></li>
+<li><b>tokeniser</b></li>
+<li><b>pos-tagger</b></li>
+<li><b>syntax parser</b></li>
+</ul>
+<p>Each of the modules in the processing chain can be used independently if desired.</p>
+<div align="center"><img src="http://urieli.github.io/talismane/pics/TalismaneOverview.png" alt="Talismane Processing Chain"/></div>
+<div align="center">Talismane Processing Chain</div>
+
+<h2>Quick Start</h2>
+To analyse a text file in French, download the latest Talismane release at:
+https://github.com/urieli/talismane/releases
+
+You need two files:
+<ul>
+<li>talismane-X.X.X.zip</li>
+<li>frenchLanguagePackvX.X.X.zip</li>
+</ul>
+
+Unzip the file talismane-X.X.X.zip, but not frenchLanguagePackvX.X.X.zip, which you must copy into the folder where talismane-X.X.X.zip was unzipped.
+
+The command is then:
+<pre>
+java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.zip command=analyse encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
+</pre>
+
+<h2>Topics</h2>
+* [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
+* [[Using the Terminology Extractor|Using-the-Terminology-Extractor]]
+* [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
+* [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
+* [[Parsing a sentence in Java via the API|Parsing a sentence in Java via the API]]
