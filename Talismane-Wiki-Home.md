@@ -19,6 +19,11 @@ This wiki is meant to provide additional information and how-tos for certain tas
 <div align="center"><img src="http://urieli.github.io/talismane/pics/TalismaneOverview.png" alt="Talismane Processing Chain"/></div>
 <div align="center">Talismane Processing Chain</div>
 
+Talismane also contains some additional modules that are in a more experimental stage.
+These include:
+* language detection: supervised language detection based on a training corpus containing examples in the various languages.
+* terminology extraction: a terminology extractor to be applied after syntax analysis.
+
 <h2>Quick Start</h2>
 To analyse a text file in French, download the latest Talismane release at:
 https://github.com/urieli/talismane/releases
