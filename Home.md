@@ -10,10 +10,10 @@ This wiki is meant to provide additional information and how-tos for certain tas
 <p>The portability offered by Java enables Talismane to function on most operating systems, including Linux, Unix, MacOS and Windows.</p>
 <p>Talismane consists of four main modules which transform a raw unannotated text into a series of syntax dependency trees. It also contains a number of pre-processing and post-processing filters to manage and transform input and output. In sequence, these modules are:</p>
 <ul>
-<li><b>sentence detector</b></li>
-<li><b>tokeniser</b></li>
-<li><b>pos-tagger</b></li>
-<li><b>syntax parser</b></li>
+<li><b>[[Sentence Detector|Sentence Detector]]</b></li>
+<li><b>[[Tokeniser|Tokeniser]]</b></li>
+<li><b>[[Pos-Tagger|Pos-Tagger]]</b></li>
+<li><b>[[Syntax Parser|Syntax Parser]]</b></li>
 </ul>
 <p>Each of the modules in the processing chain can be used independently if desired.</p>
 <div align="center"><img src="http://urieli.github.io/talismane/pics/TalismaneOverview.png" alt="Talismane Processing Chain"/></div>
