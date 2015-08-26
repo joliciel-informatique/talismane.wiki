@@ -1,19 +1,3 @@
-<style>
-   .info {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FFFF99;
-	}
-	
-	.alert {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FF9966;
-	  }
-</style>
-
 <p>Many input texts have sections that need to be parsed and other sections that should be skipped or replaced. For example, in XML, it may only be necessary to parse text contained between certain tags, and to skip certain tags inside that text.</p>
 <p>The simplest way to do this is by applying regular expression filters to the raw text, using the <tt>textFilters</tt> argument. The indicated text marker filters will either precede the default filters for a given language, or replace them. In the latter case, the file path should be preceded with the string "replace:".</p>
 <p>The <tt>textFilters</tt> file has the following tab-delimited format per line:</p>
@@ -58,9 +42,10 @@ Starting the processing needs to be marked separately.<br/>
 Note that the output will stop at the end of the match.<br/>
 If this marker is placed inside an area marked by OUTPUT, it will only take effect within this area. It can be reversed by a OUTPUT_START marker.</td></tr>
 </table>
-<p>The text marked for raw output will only be included if the output template explicitly includes it using the <tt>precedingRawOutput</tt> field (as is the case for the default templates). More information can be found in the <a href="#outputTemplate">output template</a> section.</p>
 
-<div class="info"><b>Default behaviour for processing: </b> By default, Talismane will assume that the input file/stream should be processed from the very beginning. If this is not the case (e.g. for an XML file), the user should set the parameter <tt>processByDefault=false</tt>.</div>
+The text marked for raw output will only be included if the output template explicitly includes it using the <tt>precedingRawOutput</tt> field (as is the case for the default templates).
+
+<b>Default behaviour for processing: </b> By default, Talismane will assume that the input file/stream should be processed from the very beginning. If this is not the case (e.g. for an XML file), the user should set the parameter <tt>processByDefault=false</tt>.
 
 <h3>Text marker filter examples</h3>
 
