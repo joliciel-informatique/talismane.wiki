@@ -17,14 +17,13 @@
 A <b>token</b> is a single syntaxic unit. While the vast majority of tokens are simply words, there can be exceptions: for example, in English, the two words "of course" could be considered a single token, while in French, the single word "au" is typically considered to be composed of two tokens, "à" and "le". The Talismane Tokeniser takes a sentence as input, and transforms it into a sequence of tokens as output.
 
 Talismane allows for two tokenisers:
-* a simple tokeniser: based only on rules considered via regex
+* a simple tokeniser: tokenising based only on rules defined in [[Token filters|Token filters]].
 * a pattern tokeniser: supervised machine learning approach, able in some cases to distinguish between ambiguous tokenisations
 
-The simple tokeniser tokenises based on a series of regular expressions, via the TokenRegexFilter class.
 
 # The pattern tokeniser
 
-The pattern tokeniser combines a pattern-based approach with (optionally) a statistical approach. The patterns are language specific, and define character sequences that need to be checked for tokenisation. They ensure that only areas where any doubt exists concerning the tokenisation are actually tested statistically. It can also accept regex based rules.
+The pattern tokeniser combines a pattern-based approach with (optionally) a statistical approach. The patterns are language specific, and define character sequences that need to be checked for tokenisation. They ensure that only areas where any doubt exists concerning the tokenisation are actually tested statistically. It can also accept rules using [[Token filters|Token filters]].
 
 An <b>atomic token</b> is defined as a contiguous character string which is either a single separator, or contains no separators.
 The list of separators considered for this definition is as follows:
