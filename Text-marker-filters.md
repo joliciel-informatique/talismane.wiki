@@ -19,6 +19,7 @@
 <p>The <tt>textFilters</tt> file has the following tab-delimited format per line:</p>
 <pre><i>FilterType</i>	<i>Markers</i>	<i>Regex</i>	<i>GroupNumber*</i>	<i>Replacement</i></pre>
 <p>The meaning of these fields is given below:</p>
+
 <ul>
 <li><b>FilterType:</b> currently the only allowable value is RegexMarkerFilter</li>
 <li><b>Markers:</b> a comma-delimited list of markers to be applied by this filter. See marker types below.</li>
@@ -27,7 +28,7 @@
 This is useful when some context is required to determine which text needs to be marked, but the context itself should not be marked.
 More information about groups can be found <a href="http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html">in the Groups and Capturing section of the Java Pattern class</a></li>
 <li><b>Replacement:</b> Only required if the FilterType is REPLACE. Like in Java Patterns, can include placeholders $1, $2, etc., which get filled in from the groups in the regex.</li>
-</li>
+</ul>
 
 <b>Default group </b> By default, if a regex contains groups (marked by parentheses), and the <tt>GroupNumber</tt> parameter is omitted, Talismane will assume that the entire expression will be marked. To select a specific group for marking, explicitly enter the group number. Groups are numbered starting at 1 in the order in which their opening parenthesis appears, with group 0 always referring to the entire expression.
 
