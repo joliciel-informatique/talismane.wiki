@@ -30,11 +30,11 @@ https://github.com/urieli/talismane/releases
 
 You need two files:
 <ul>
-<li>talismane-X.X.X.zip</li>
+<li>talismane-distribution-X.X.X-bin.zip</li>
 <li>frenchLanguagePackvX.X.X.zip</li>
 </ul>
 
-Unzip the file talismane-X.X.X.zip, but not frenchLanguagePackvX.X.X.zip, which you must copy into the folder where talismane-X.X.X.zip was unzipped.
+Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePackvX.X.X.zip, which you must copy into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
 
 The command is then:
 <pre>
