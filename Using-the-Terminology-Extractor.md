@@ -66,7 +66,7 @@ First, make sure you have prepared a text file out of which you want to extract 
 Place a file you want to analyse in a subdirectory of the <tt>corpus</tt> directory, and open a command console, navigate to the Talismane directory, and run the following command.
 
 <pre>
-java -Xmx1G -jar talismane-core-X.X.Xb.jar languagePack=frenchLanguagePack-X.X.Xb.zip command=analyse inFile=corpus/project1/termTest.txt outFile=analysis/project1/termTest.tal builtInTemplate=with_location inputEncoding=Cp1252 outputEncoding=UTF8
+java -Xmx1G -Dconfig.file=talismane-fr-3.0.0b.conf -jar talismane-core-X.X.Xb.jar inFile=corpus/project1/termTest.txt outFile=analysis/project1/termTest.tal builtInTemplate=with_location inputEncoding=Cp1252 outputEncoding=UTF8
 </pre>
 
 Options:
@@ -85,7 +85,7 @@ Once syntax analysis is complete, you can procede to terminology extraction. Dur
 The command for terminology extraction is as follows.
 
 <pre>
-java -Xmx1G -jar talismane-term-extractor-X.X.Xb.jar command=extract languagePack=frenchLanguagePack-X.X.Xb.zip inFile=analysis/project1/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
+java -Xmx1G -Dconfig.file=talismane-fr-3.0.0b.conf -jar talismane-term-extractor-X.X.Xb.jar command=extract inFile=analysis/project1/termTest.tal encoding=UTF8 databaseProperties=conf/jdbc-terms.properties depth=3 projectCode=termTest1
 </pre>
 
 Options:
