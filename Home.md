@@ -28,17 +28,18 @@ These include:
 To analyse a text file in French, download the latest Talismane release at:
 https://github.com/urieli/talismane/releases
 
-You need two files:
+You need three files:
 <ul>
 <li>talismane-distribution-X.X.X-bin.zip</li>
+<li>talismane-fr-X.X.X.conf</li>
 <li>frenchLanguagePackvX.X.X.zip</li>
 </ul>
 
-Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePackvX.X.X.zip, which you must copy into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
+Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePackvX.X.X.zip. Then copy the other two files into into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
 
 The command is then:
 <pre>
-java -Xmx1G -jar talismane-core-X.X.X.jar languagePack=frenchLanguagePack-X.X.X.zip command=analyse encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
 </pre>
 
 <h2>Topics</h2>
