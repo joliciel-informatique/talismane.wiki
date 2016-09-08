@@ -19,7 +19,7 @@
 <p>Token filters are provided to Talismane in a configuration file using the <tt>tokenFilters</tt> command-line parameter. The indicated token filters will either precede the default filters for a given language, or replace them. In the latter case, the file path should be preceded with the string "replace:". Lines beginning with a # will be skipped. Other lines will have the following format:</p>
 <pre><i>FilterType</i>	<i>Regex</i>	<i>Replacement*</i></pre>
 <p>The meaning of these fields is given below:</p>
-<li><b>FilterType:</b> currently the only allowable value is TokenRegexFilter</li>. Optionally, the filter type can be followed by a comma-delimited series of arguments inside parentheses.</li>
+<li><b>FilterType:</b> the two predefined types are TokenRegexFilter, which delimits a token and separates it from its neighbors, and AttributeRegexFilter, which doesn't delimit tokens, but simply assigns attributes (see below) to any tokens matched by the filter. Optionally, the filter type can be followed by a comma-delimited series of arguments inside parentheses.</li>
 <li><b>Regex:</b> the regular expression to be found in the text. This follows the <a href="http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html">standard Java format</a>.</li>
 <li><b>Replacement:</b> The replacement for this token, when analaysing. Like in Java Patterns, can include placeholders $1, $2, etc., which get filled in from the groups in the regex.</li>
 
@@ -33,7 +33,7 @@ The following arguments are predefined:</p>
 This is useful when some context is required to determine which text needs to be marked, but the context itself should not be marked.
 More information about groups can be found <a href="http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html">in the Groups and Capturing section of the Java Pattern class</a>. By default, the entire regex is marked.</li>
 
-<p>Additional arguments are arbitrary and application specific values. For example:</p>
+<p>Additional arguments are arbitrary and application specific attributes. For example:</p>
 <pre>TokenRegexFilter(group=2,featureType=name,language=en)	\b(\p{WordList(FrenchNames,true)}) +([A-Z]\p{Alpha}+)\b</pre>
 <p>In the above case, we indicate that the token defined by group 2 of the expression should be given the attributes <tt>featureType=name</tt> and <tt>language=en</tt>. These attributes are meaningless to Talismane: but they can be read from Token.getAttributes() for downstream applications.</p>
 
