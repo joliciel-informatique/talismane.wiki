@@ -1,19 +1,3 @@
-<style>
-   .info {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FFFF99;
-	}
-	
-	.alert {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FF9966;
-	  }
-</style>
-
 The Talismane Pos-Tagger takes a sequence of tokens (forming a sentence) as input, and adds a part-of-speech tag to each of these tokens as output, along with some additional sub-specified information (lemma, morpho-syntaxic details). It combines a statistical approach based on the use of a probabilistic classifier with a linguistic approach via the features used to train the classifier and the symbolic rules used to override the classifier.
 
 The <b>tagset</b> is fixed prior to training via various resources described below. Changing the tagset thus involves the following steps:
