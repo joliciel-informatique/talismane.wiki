@@ -16,7 +16,7 @@ This wiki is meant to provide additional information and how-tos for certain tas
 <li><b>[[Syntax Parser|Syntax Parser]]</b></li>
 </ul>
 <p>Each of the modules in the processing chain can be used independently if desired.</p>
-<div align="center"><img src="http://urieli.github.io/talismane/pics/TalismaneOverview.png" alt="Talismane Processing Chain"/></div>
+<div align="center"><img src="http://joliciel-informatique.github.io/talismane/pics/TalismaneOverview.png" alt="Talismane Processing Chain"/></div>
 <div align="center">Talismane Processing Chain</div>
 
 Talismane also contains some additional modules that are in a more experimental stage.
@@ -32,14 +32,14 @@ You need three files:
 <ul>
 <li>talismane-distribution-X.X.X-bin.zip</li>
 <li>talismane-fr-X.X.X.conf</li>
-<li>frenchLanguagePackvX.X.X.zip</li>
+<li>frenchLanguagePack-X.X.X.zip</li>
 </ul>
 
-Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePackvX.X.X.zip. Then copy the other two files into into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
+Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePack-X.X.X.zip. Then copy the other two files into into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
 
 The command is then:
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar encoding=UTF8 inFile=data/frTest.txt outFile=data/frTest.tal
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
 </pre>
 
 <h2>Topics</h2>
