@@ -48,3 +48,4 @@ java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar 
 * [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
 * [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
 * [[Projectivising a non-projective corpus|Projectivising]]
+* [[Collecting corpus statistics]]
