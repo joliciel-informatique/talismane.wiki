@@ -42,6 +42,8 @@ java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar 
 </pre>
 
 <h2>Topics</h2>
+
 * [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
+* [[Training and evaluating all modules using the example corpus]]
 * [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
 * [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
