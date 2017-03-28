@@ -240,4 +240,4 @@ These can also be set in the configuration file.
 
 <h2>Analysing a raw text file</h2>
 You cannot analyse raw text without first generating a sentence detector and tokeniser. These can be regex based, or you can train models to perform sentence detection and tokenisation.
-A separate wiki is planned to show how to construct regex based sentence detectors and tokenisers.
+For training based examples, see [[Training and evaluating all modules using the example corpus]].
