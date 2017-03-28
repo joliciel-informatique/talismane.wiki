@@ -1,6 +1,6 @@
 All examples on this wiki are directly testable with the latest Talismane release. Before starting, download (or build) the latest release at the releases page:
 
-https://github.com/urieli/talismane/releases/
+https://github.com/joliciel-informatique/talismane/releases/
 
 On the latest release, click on the <b>talismane-distribution-X.X.X-bin.zip</b> asset to download it to your hard drive. Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
 
