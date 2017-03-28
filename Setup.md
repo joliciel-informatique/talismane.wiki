@@ -2,9 +2,9 @@ All examples on this wiki are directly testable with the latest Talismane releas
 
 https://github.com/urieli/talismane/releases/
 
-On the latest release, click on the <b>talismane-distribution-X.X.Xb-bin.zip</b> asset to download it to your hard drive. Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
+On the latest release, click on the <b>talismane-distribution-X.X.X-bin.zip</b> asset to download it to your hard drive. Unzip the zip file. All command lines assume you have navigated to the folder where this file is unzipped.
 
-You will probably also need a language pack for the language you wish to analyse. Currently available languages include English and French. For exmaple, if you wish to analyse French text, you will need the French language pack, which is in the <b>frenchLanguagePack-X.X.Xb.zip</b> asset on the releases page, along with the associated configuration file, <b>talismane-fr-X.X.Xb.conf</b>.
+You will probably also need a language pack for the language you wish to analyse. Currently available languages include English and French. For exmaple, if you wish to analyse French text, you will need the French language pack, which is in the <b>frenchLanguagePack-X.X.X.zip</b> asset on the releases page, along with the associated configuration file, <b>talismane-fr-X.X.X.conf</b>.
 
 This language pack needs to remain zipped. Place it and the configuration file in the same directory where you unzipped Talismane (the one containing JAR files).
 
