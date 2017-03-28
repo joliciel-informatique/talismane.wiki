@@ -22,7 +22,6 @@ This wiki is meant to provide additional information and how-tos for certain tas
 Talismane also contains some additional modules that are in a more experimental stage.
 These include:
 * language detection: supervised language detection based on a training corpus containing examples in the various languages.
-* terminology extraction: a terminology extractor to be applied after syntax analysis.
 
 <h2>Quick Start</h2>
 To analyse a text file in French, download the latest Talismane release at:
@@ -44,6 +43,5 @@ java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar 
 
 <h2>Topics</h2>
 * [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
-* [[Using the Terminology Extractor|Using-the-Terminology-Extractor]]
 * [[Running Talismane in Client/Server mode|Running-Talismane-in-Client-Server-mode]]
 * [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
