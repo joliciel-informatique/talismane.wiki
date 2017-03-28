@@ -1,19 +1,3 @@
-<style>
-   .info {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FFFF99;
-	}
-	
-	.alert {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FF9966;
-	  }
-</style>
-   
 The Talismane Sentence Detector takes a stream of raw unannotated text as input, and breaks it up into sentences as output.
 
 It is based on a statistical approach, where each potential sentence boundary character is tested and marked as either a true or a false boundary.
