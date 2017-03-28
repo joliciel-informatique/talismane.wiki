@@ -1,19 +1,3 @@
-<style>
-   .info {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FFFF99;
-	}
-	
-	.alert {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FF9966;
-	  }
-</style>
-
 <p>Unlike text filters, token filters are used to mark certain portions of the text as "indissociable", and optionally to replace them with a replacement text when performing analysis. These portions will never be broken up into several different tokens. The tokeniser may still join them with other atomic tokens to create larger tokens containing them.</p>
 <p>For example, the user may wish to indicate that e-mail addresses are indissociable, and to replace them by the word "EmailAddress" for analysis. He may then wish to indicate that EmailAddress should always be treated as a proper noun, using a pos-tagger rule.</p>
 <p>Token filters are provided to Talismane in a configuration file using the <tt>tokenFilters</tt> command-line parameter. The indicated token filters will either precede the default filters for a given language, or replace them. In the latter case, the file path should be preceded with the string "replace:". Lines beginning with a # will be skipped. Other lines will have the following format:</p>
