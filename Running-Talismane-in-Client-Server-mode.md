@@ -20,7 +20,7 @@ Type as many sentences as you like (note that a Windows console might not handle
 
 You can try the same command several times, showing that the server is in listening mode.
 
-The source code can be found at: [https://github.com/joliciel-informatique/talismane/blob/master/talismane_examples/src/main/java/com/joliciel/talismane/examples/TalismaneClient.java](TalismaneClient.java)
+The source code can be found at: [TalismaneClient.java](https://github.com/joliciel-informatique/talismane/blob/master/talismane_examples/src/main/java/com/joliciel/talismane/examples/TalismaneClient.java)
 
 Note in this client that the characters added (\f\f\f) tell Talismane to perform the analysis immediately: otherwise, it waits for a certain number of characters in the input stream before beginning the analysis, in order to be able to apply any filters.
 
