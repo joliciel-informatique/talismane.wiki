@@ -1,6 +1,20 @@
 <p>Many input texts have sections that need to be parsed and other sections that should be skipped or replaced. For example, in XML, it may only be necessary to parse text contained between certain tags, and to skip certain tags inside that text.</p>
-<p>The simplest way to do this is by applying regular expression filters to the raw text, using the <tt>textFilters</tt> argument. The indicated text marker filters will either precede the default filters for a given language, or replace them. In the latter case, the file path should be preceded with the string "replace:".</p>
-<p>The <tt>textFilters</tt> file has the following tab-delimited format per line:</p>
+<p>The simplest way to do this is by applying regular expression filters to the raw text, using the <tt>--textAnnotators</tt> option (semi-colon delimited list of paths), or adding the file path to the <tt>talismane.core.annotators.text-annotators</tt> key in the configuration file. For example, the configuration file might look like this:</p>
+<pre>
+talismane {
+  core {
+    ...
+    
+    annotators {
+      text-annotators = [
+        "path/to/my_annotators.txt"
+      	${languagePack}"text_marker_filters.txt"
+      ]
+
+      ...
+</pre>
+
+<p>The <tt>textAnnotators</tt> file has the following tab-delimited format per line:</p>
 <pre><i>FilterType</i>	<i>Markers</i>	<i>Regex</i>	<i>GroupNumber*</i>	<i>Replacement</i></pre>
 <p>The meaning of these fields is given below:</p>
 
