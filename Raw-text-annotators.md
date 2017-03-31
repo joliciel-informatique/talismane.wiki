@@ -8,7 +8,7 @@ talismane {
     annotators {
       text-annotators = [
         "path/to/my_annotators.txt"
-      	${languagePack}"text_marker_filters.txt"
+        ${languagePack}"text_marker_filters.txt"
       ]
 
       ...
