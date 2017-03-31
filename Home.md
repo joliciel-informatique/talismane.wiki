@@ -41,6 +41,18 @@ The command is then:
 java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
 </pre>
 
+To see the full list of command-line options, type:
+<pre>
+java -jar talismane-core-X.X.X.jar
+</pre>
+
+The full configuration options available in the configuration file (indicated by the `-Dconfig.file` switch) can be found at:
+
+* [core reference.conf](https://github.com/joliciel-informatique/talismane/blob/master/talismane_core/src/main/resources/reference.conf)
+* [machine learning reference.conf](https://github.com/joliciel-informatique/talismane/blob/master/talismane_machine_learning/src/main/resources/reference.conf)
+
+These are the default values, which can be overridden in your configuration file, as shown in the standard French and English configuration files.
+
 <h2>Topics</h2>
 
 * [[Training a Pos-Tagger|Training-a-Pos-Tagger]]
@@ -49,3 +61,4 @@ java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar 
 * [[Converting to and from Standoff format|Converting-to-and-from-Standoff]]
 * [[Projectivising a non-projective corpus|Projectivising]]
 * [[Collecting corpus statistics]]
+* [[Customizing the output template]]
