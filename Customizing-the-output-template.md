@@ -17,6 +17,8 @@ ${unit.token.trailingRawOutput}
 
 </pre>
 
+You would then use this file by adding the `--template=NoMissingLemmas.ftl` option to your command line.
+
 The model available to the template when parsing is:
 
 <table border="1">
