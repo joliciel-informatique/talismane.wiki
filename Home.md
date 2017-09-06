@@ -38,7 +38,7 @@ Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePack-
 
 The command is then:
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
 </pre>
 
 To see the full list of command-line options, type:
