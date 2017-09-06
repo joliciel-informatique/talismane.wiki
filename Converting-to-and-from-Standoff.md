@@ -17,7 +17,7 @@ You can then perform the following steps:
 In our case we used the Est Republicain corpus.
 
 <pre>
-java -Xmx2G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --inFile=corpus/EstRepublicain1KLines.txt --outFile=corpus/EstRepublicain1KLines.tal --logConfigFile=examples/conf/logback.xml
+java -Xmx2G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --sessionId=fr --inFile=corpus/EstRepublicain1KLines.txt --outFile=corpus/EstRepublicain1KLines.tal --logConfigFile=examples/conf/logback.xml
 </pre>
 
 <H2>Splitting the CoNLL file</H2>
@@ -25,7 +25,7 @@ java -Xmx2G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar 
 It may be necessary to split the CoNLL file into bite-size chunks, otherwise Brat might be extremely slow. We have found that pages with more than 30 sentences are very slow to work with. Therefore, we first split the CoNLL file into smaller files with 30 sentences each using the following command:
 
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X -jar talismane-extensions-X.X.X.jar --splitConllFile  --inFile=corpus/EstRepublicain1KLines.tal --outDir=corpus/estRepublicain/ --sentencesPerFile=30
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X -jar talismane-extensions-X.X.X.jar --splitConllFile --sessionId=fr  --inFile=corpus/EstRepublicain1KLines.tal --outDir=corpus/estRepublicain/ --sentencesPerFile=30
 </pre>
 
 You should now find many files in the output directory `corpus/estRepublicain/`, but with extensions _001.tal, _002.tal, etc.
@@ -39,7 +39,7 @@ Additionally, you need an annotations configuration file.
 To generate the sentence and standoff files, you use the following command:
 
 <pre>
-java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --toStandoff --inFile=corpus/estRepublicain/EstRepublicain1KLines_001.tal --outDir=standoff/estRepublicain/ --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --toStandoff --sessionId=fr --inFile=corpus/estRepublicain/EstRepublicain1KLines_001.tal --outDir=standoff/estRepublicain/ --logConfigFile=examples/conf/logback.xml
 </pre>
 
 You should now be able to copy the two files generated into a new sub-directory under brat/data.
@@ -51,12 +51,12 @@ Also copy into this sub-directory the correct configuration file: [french/brat/a
 After editing the file in Brat, you probably want to convert it back to CoNLL format. This is performed using the following command:
 
 <pre>
-java -Xmx1G -Dconfig.file=conf/talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --fromStandoff --inFile=/.../brat-v1.3_Crunchy_Frog/data/estRepublicain/EstRepublicain1KLines_001.ann --outFile=fromStandoff/EstRepublicain1KLines_001.tal --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -Dconfig.file=conf/talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --fromStandoff --sessionId=fr --inFile=/.../brat-v1.3_Crunchy_Frog/data/estRepublicain/EstRepublicain1KLines_001.ann --outFile=fromStandoff/EstRepublicain1KLines_001.tal --logConfigFile=examples/conf/logback.xml
 </pre>
 
 Note, however, that any comments added to tags or dependency arcs in the Standoff file will be lost. In order to retain these comments in two additional columns in the CoNLL file, you can use the <i>buildInTemplate=with_comments</i> option as follows:
 
 <pre>
-java -Xmx1G -Dconfig.file=conf/talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --fromStandoff --inFile=/.../brat-v1.3_Crunchy_Frog/data/estRepublicain/EstRepublicain1KLines_001.ann --outFile=fromStandoff/EstRepublicain1KLines_001.tal --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -Dconfig.file=conf/talismane-fr-X.X.X.conf -jar talismane-extensions-X.X.X.jar --fromStandoff --sessionId=fr --inFile=/.../brat-v1.3_Crunchy_Frog/data/estRepublicain/EstRepublicain1KLines_001.ann --outFile=fromStandoff/EstRepublicain1KLines_001.tal --logConfigFile=examples/conf/logback.xml
  --builtInTemplate=with_comments
 </pre>
