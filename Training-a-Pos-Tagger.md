@@ -3,7 +3,7 @@ Before beginning, make sure you follow the instructions in [[Setup]].
 <h2>Training a new pos-tagger model without a lexicon</h2>
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --module=posTagger --posTaggerModel=data/french/models/frPosTagger1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTagger1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml
 </pre>
 
 The command line arguments replace or augment the configuration file.
@@ -189,17 +189,17 @@ Using lexicons in Talismane is a three step process:
 The command line for serializing is:
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --serializeLexicon --lexiconProps=examples/french/lexicons/lexicons_fr.txt --outFile=data/french/lexicons/lexicons_fr.zip
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --serializeLexicon --sessionId=fr --lexiconProps=examples/french/lexicons/lexicons_fr.txt --outFile=data/french/lexicons/lexicons_fr.zip
 </pre>
 
 You can make sure the lexicon serialized correctly using the following command (obviously replacing the wordlist by something appropriate for your lexicons):
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --testLexicon --lexicon=data/french/lexicons/lexicons_fr.zip  --words=à,dommage,drainer,dites,que
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --lexicon=data/french/lexicons/lexicons_fr.zip  --words=à,dommage,drainer,dites,que
 </pre>
 
 The command line for training becomes:
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml --lexicon=data/french/lexicons/lexicons_fr.zip
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml --lexicon=data/french/lexicons/lexicons_fr.zip
 </pre>
 
 <h2>Evaluating a pos-tagger model with or without a lexicon</h2>
@@ -210,7 +210,7 @@ Note that when evaluating, the filters applied when training the model are autom
 The command line for evaluation is:
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --evaluate --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-test.conll --encoding=UTF8 --lexicon=data/french/lexicons/lexicons_fr.zip --logConfigFile=examples/conf/logback.xml --outDir=data/french/evalLex suffix=_lex1
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --evaluate --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-test.conll --encoding=UTF8 --lexicon=data/french/lexicons/lexicons_fr.zip --logConfigFile=examples/conf/logback.xml --outDir=data/french/evalLex suffix=_lex1
 </pre>
 
 After evaluation, the output directory specified in outDir will contain a confusion matrix file (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
