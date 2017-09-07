@@ -1,25 +1,8 @@
-<style>
-   .info {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FFFF99;
-	}
-	
-	.alert {
-	  border-style: outset;
-	  border-width: 3px;
-	  border-color: #993300;
-	  background-color: #FF9966;
-	  }
-</style>
-   
 A <b>token</b> is a single syntaxic unit. While the vast majority of tokens are simply words, there can be exceptions: for example, in English, the two words "of course" could be considered a single token, while in French, the single word "au" is typically considered to be composed of two tokens, "à" and "le". The Talismane Tokeniser takes a sentence as input, and transforms it into a sequence of tokens as output.
 
 Talismane allows for two tokenisers:
 * a simple tokeniser: tokenising based only on rules defined in [[Token filters|Token filters]].
 * a pattern tokeniser: supervised machine learning approach, able in some cases to distinguish between ambiguous tokenisations
-
 
 # The pattern tokeniser
 
