@@ -3,7 +3,7 @@ Before beginning, make sure you follow the instructions in [[Setup]].
 <h2>Training a new pos-tagger model without a lexicon</h2>
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTagger1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-no-lex.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTagger1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml
 </pre>
 
 The command line arguments replace or augment the configuration file.
@@ -11,7 +11,7 @@ The command line arguments replace or augment the configuration file.
 The configuration file itself can be found at:
 
 <ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/conf/fr-example.conf">examples/french/conf/fr-example.conf</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/conf/fr-train-eval-no-lex.conf">examples/french/conf/fr-train-eval-no-lex.conf</a></li>
 </ul>
 
 The input pattern in the configuration file contains a regular expression with placeholders indicating, for each line in the training corpus, the position of the token itself %TOKEN% and the associated pos-tag %POS-TAG%. Example:
@@ -128,21 +128,6 @@ Complete examples of regex files can be found in:
 <li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/lefff-ext-3.2_regex.txt">examples/french/lexicons/lefff-ext-3.2_regex.txt</a></li>
 </ul>
 
-The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon.
-The pos-tag mapping file has the following format:
-
-The first line gives a tab-delimited list of lexical attribute names.
-The following lines give possible values for these attributes, followed by a pos-tag (all tab-delimited).
-
-Examples can be found in:
-
-<ul>
-<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/glaff-1.2.1_posTagMap.txt">examples/french/lexicons/glaff-1.2.1_posTagMap.txt</a></li>
-<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
-</ul>
-
-If no pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
-
 All of the lexicons are described in a single lexicon definition file. This file must be located in the same directory as the lexicons and their various description files.
 This file contains the following information:
 
@@ -150,7 +135,6 @@ This file contains the following information:
 <li><b>lexicons</b>: comma-delimited list of lexicon names, indicating how each lexicon will be referred to within Talismane</li>
 <li><b><i>lexiconName</i>.file</b>: the file containing the actual lexicon, assumed to be contained in the same directory as the properties file.</li>
 <li><b><i>lexiconName</i>.regex</b>: the file containing the various regex patterns used to extract lexical attributes from the lexicon, as described above.</li>
-<li><b><i>lexiconName</i>.posTagMap</b>: optional - the file containing the PosTagMap for the lexicon, as described above.</li>
 <li><b><i>lexiconName</i>.categories</b>: optional - if included, limits the categories that will be loaded to this list.</li>
 <li><b><i>lexiconName</i>.exclusions</b>: optional - if included, reads a set of exclusions from an exclusion file,
 where the first row is the list of tab-delimited attribute names to be examined, and the remaining rows are attribute values.
@@ -167,39 +151,67 @@ TalismaneFrClosed.file=TalismaneFrClosed.txt
 TalismaneFrClosed.regex=TalismaneFrClosed_regex.txt
 GlaffD.file=glaff-1.2.1_letterD.txt
 GlaffD.regex=glaff-1.2.1_regex.txt
-GlaffD.posTagMap=glaff-1.2.1_posTagMap.txt
 GlaffD.categories=N,V,A,R
 LefffD.file=lefff-ext-3.2_letterD.txt
 LefffD.regex=lefff-ext-3.2_regex.txt
-LefffD.posTagMap=lefff-ext-3.2_posTagMap.txt
 LefffD.exclusions=lefff-ext-3.2_exclusions.txt
 LefffD.categories=adj,adv,advneg,auxAvoir,auxEtre,nc,np,v
 LefffD.encoding=Cp1252
 LefffD.uniqueKey=Word,Lemma,Category,SubCategory,Morphology
 </pre>
 
-Using lexicons in Talismane is a three step process:
+The pos-tag mapping file enables you to assign one or more pos-tag to each entry in the lexicon. It is indicated in the configuration file, to allow you to use a different pos-tag set with the same compiled lexicon.
+The pos-tag mapping file has the following format:
+
+The first line gives a tab-delimited list of lexical attribute names.
+The following lines give possible values for these attributes, followed by a pos-tag (all tab-delimited).
+
+Examples can be found in:
+
+<ul>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/glaff-1.2.1_posTagMap.txt">examples/french/lexicons/glaff-1.2.1_posTagMap.txt</a></li>
+<li><a href="https://github.com/urieli/talismane/blob/master/examples/french/lexicons/lefff-ext-3.2_posTagMap.txt">examples/french/lexicons/lefff-ext-3.2_posTagMap.txt</a></li>
+</ul>
+
+If no pos-tag mapping is provided, Talismane assumes the main grammatical category in the lexicon is already a pos-tag from your tagset.
+
+Using lexicons in Talismane involves the following steps:
 
 <ol>
 <li>Define the lexicons in various files as per above</li>
 <li>Serialize the lexicons based on a lexicon definition file, which generates a single serialized lexicon file</li>
-<li>Indicate this file to Talismane when training using lexicon=blahDiBlah.zip</li>
+<li>Define the pos-tag map if required in a file</li>
+<li>Indicate the compiled lexicon and the pos-tag map to Talismane in its configuration file. The lexicon can also be indicated via the command-line option `lexicon`</li>
 </ol>
  
 The command line for serializing is:
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --serializeLexicon --sessionId=fr --lexiconProps=examples/french/lexicons/lexicons_fr.txt --outFile=data/french/lexicons/lexicons_fr.zip
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-serialize-lexicon.conf -jar talismane-core-X.X.X.jar --serializeLexicon --sessionId=fr --lexiconProps=examples/french/lexicons/lexicons_fr.txt --outFile=output/lexicons/lexicons_fr.zip
 </pre>
 
 You can make sure the lexicon serialized correctly using the following command (obviously replacing the wordlist by something appropriate for your lexicons):
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --lexicon=data/french/lexicons/lexicons_fr.zip  --words=à,dommage,drainer,dites,que
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --words=à,dommage,drainer,dites,que
+</pre>
+
+**Note:** that the configuration file `fr-train-eval-with-lex.conf` looks for the lexicon in the directory `output/lexicons/lexicons_fr.zip`, as indicated by the following key:
+
+<pre>
+    lexicons = [
+      "output/lexicons/lexicons_fr.zip"
+    ]
+</pre>
+
+If you serialized into a different directory, you need to change this configuration value. If you have a configuration file with a lexicons key, or if you want to override the location in the configration file, you can use the command-line option `--lexicon`, as follows:
+
+<pre>
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-with-lex.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --lexicon=other-location/lexicons_fr.zip  --words=à,dommage,drainer,dites,que
 </pre>
 
 The command line for training becomes:
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml --lexicon=data/french/lexicons/lexicons_fr.zip
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-with-lex.conf -jar talismane-core-X.X.X.jar --train --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-train.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml
 </pre>
 
 <h2>Evaluating a pos-tagger model with or without a lexicon</h2>
@@ -210,7 +222,7 @@ Note that when evaluating, the filters applied when training the model are autom
 The command line for evaluation is:
 
 <pre>
-java -Xmx1G -Dconfig.file=examples/french/conf/fr-example.conf -jar talismane-core-X.X.X.jar --evaluate --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-test.conll --encoding=UTF8 --lexicon=data/french/lexicons/lexicons_fr.zip --logConfigFile=examples/conf/logback.xml --outDir=data/french/evalLex suffix=_lex1
+java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-with-lex.conf -jar talismane-core-X.X.X.jar --evaluate --sessionId=fr --module=posTagger --posTaggerModel=data/french/models/frPosTaggerLex1.zip --inFile=examples/french/corpus/frWikiDisc_v1.1-test.conll --encoding=UTF8 --logConfigFile=examples/conf/logback.xml --outDir=output/evalLex suffix=_lex1
 </pre>
 
 After evaluation, the output directory specified in outDir will contain a confusion matrix file (suffix = .fscores.csv) giving the precision, recall and f-score for each pos-tag and the total accuracy, and an output file (suffix=.output.txt) giving the actual output for this evaluation corpus.
