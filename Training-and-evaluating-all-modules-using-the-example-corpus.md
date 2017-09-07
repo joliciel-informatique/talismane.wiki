@@ -54,8 +54,7 @@ java -Xmx1G -Dconfig.file=examples/french/conf/fr-serialize-lexicon.conf -jar ta
 java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-with-lex.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --words=à,dommage,drainer,dites,que
 </pre>
 
-Note that the configuration file `fr-train-eval-with-lex.conf` looks for the lexicon in the directory `output/lexicons/lexicons_fr.zip`, as indicated by the following key:
-It is also possible to add the serialized lexicon to the configuration file, in the setting `lexicons`. It is then no longer necessary to add it to the command line. This is done by adding the following settings to the configuration file:
+**Note:** that the configuration file `fr-train-eval-with-lex.conf` looks for the lexicon in the directory `output/lexicons/lexicons_fr.zip`, as indicated by the following key:
 
 <pre>
     lexicons = [
@@ -63,7 +62,7 @@ It is also possible to add the serialized lexicon to the configuration file, in 
     ]
 </pre>
 
-If you serialized into a different directory, you need to change this configuration value. You can also override the location with the command-line option `--lexicon`, as follows:
+If you serialized into a different directory, you need to change this configuration value. If you have a configuration file with a lexicons key, or if you want to override the location in the configration file, you can use the command-line option `--lexicon`, as follows:
 
 <pre>
 java -Xmx1G -Dconfig.file=examples/french/conf/fr-train-eval-with-lex.conf -jar talismane-core-X.X.X.jar --testLexicon --sessionId=fr --lexicon=other-location/lexicons_fr.zip  --words=à,dommage,drainer,dites,que
