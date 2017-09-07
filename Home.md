@@ -51,7 +51,7 @@ The full configuration options available in the configuration file (indicated by
 * [core reference.conf](https://github.com/joliciel-informatique/talismane/blob/master/talismane_core/src/main/resources/reference.conf)
 * [machine learning reference.conf](https://github.com/joliciel-informatique/talismane/blob/master/talismane_machine_learning/src/main/resources/reference.conf)
 
-These are the default values, which can be overridden in your configuration file, as shown in the standard French and English configuration files.
+These are the default values, which can be overridden in your configuration file, as shown in the standard French and English configuration files. Note that the `sessionId` passed in the command line should correspond to the content the configuration file: if the configuration file is structured as `talismane.core.fr`, the `sessionId` should be "fr".
 
 <h2>Topics</h2>
 
