@@ -4,7 +4,7 @@ Before starting, follow the instructions in [[Setup]].
 
 Open a Console, navigate to the Talismane directory, and type the following command:
 <pre>
-java -Xmx2G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --mode=server --encoding=UTF-8
+java -Xmx2G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --sessionId=fr --mode=server --encoding=UTF-8
 </pre>
 
 Note: on Linux, you may wish to follow the command with the ampersand symbol, in order to return immediately to the console. In this case, you'll have to kill the server later using kill.
