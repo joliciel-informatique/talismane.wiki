@@ -33,13 +33,13 @@ The following attributes are recognised by Talismane:
 * **lemma**: The lemma to assign to the token.
 * **lemmaType**: The only option is `originalLower`. As a lemma, assigns the originally matched text, brought to lowercase.
 
-For example, the following annotator would replace all e-mail addresses by the word EmailAddress:
-<pre>RegexTokenAnnotator	\b([\w.%-]+@[-.\w]+\.[A-Za-z]{2,4})\b	analysisText=EmailAddress lemma=EmailAddress</pre>
+For example, the following annotator would replace all e-mail addresses by the word `EmailAddress` for analysis and lemma purposes, and also assign the proper noun pos-tag `NNP`:
+<pre>RegexTokenAnnotator	\b([\w.%-]+@[-.\w]+\.[A-Za-z]{2,4})\b	analysisText=EmailAddress lemma=EmailAddress	posTag=NNP</pre>
 
 Additional arguments are arbitrary and application specific attributes. For example:
 <pre>RegexTokenAnnotator	\b(Joe|John|Jack|Jim) +([A-Z]\p{Alpha}+)\b	group=2	featureType=surname	language=en</pre>
 
-In the above case, we indicate that the token defined by group 2 of the expression should be given the attributes `featureType=surname` and `language=en`. These attributes are meaningless to Talismane: but they can be read from `Token.getAttributes()` for downstream applications.
+In the above case, we indicate that the token defined by group 2 of the expression should be given the attributes `featureType=surname` and `language=en`. These attributes are meaningless to Talismane, but can be read from `Token.getAttributes()` for downstream applications.
 
 ## Word lists
 Sentence annotator regular expressions can contain references to externally defined word lists, using the syntax <tt>\p{WordList(<i>listName</i>,<i>diacriticsOptional</i>?,<i>uppercaseOptional</i>?)}</tt>, as in:
