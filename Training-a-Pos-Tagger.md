@@ -76,7 +76,6 @@ The sentence annotators are used to prepare the text for proper analysis. There 
 <ul>
 <li><b>RegexTokenAnnotator:</b> regex-based annotators to mark token boundaries, and possibly replace a token with another value for analysis prior to pos-tagging, e.g. replace "ven." by "vendredi"</li>
 <li><b>RegexAttributeAnnotator:</b> regex-based annotators to add attributes to tokens</li>
-<li><b>TextReplaceFilter:</b> filters used to transform text to lowercase, normalise quotes, etc.</li>
 </ul>
 
 The annotator files can be viewed at:
