@@ -9,7 +9,7 @@ They are then indicated to Talismane via the <tt>talismane.core.<i>sessionId</i>
 
 ## Sentence annotator file format
 
-Lines beginning with a # will be skipped. Other lines will have the following format:
+Lines beginning with a # will be skipped. Other lines will have the following tab-delimited format:
 
 <pre><i>AnnotatorType</i>	<i>Regex</i>	<i>attribute1=value1</i>	<i>attribute2=value2</i>	...</pre>
 
