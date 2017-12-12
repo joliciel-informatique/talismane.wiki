@@ -15,7 +15,7 @@ Lines beginning with a # will be skipped. Other lines will have the following fo
 
 The meaning of these fields is given below:
 
-* **AnnotatorType**: the two predefined types are `RegexTokenAnnotator`, which delimits a token and separates it from its neighbors, and `RegexAttributeAnnotator`, which doesn't delimit tokens, but simply assigns attributes (see below) to any tokens matched by the filter.
+* **AnnotatorType**: the two predefined types are `RegexTokenAnnotator`, which delimits a token and separates it from its neighbors, and `RegexAttributeAnnotator`, which doesn't delimit tokens, but simply assigns attributes (see below) to any tokens identified later and contained within the regex matched by the annotator.
 * **Regex**: the regular expression to be found in the text. This follows the [standard Java format](http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
 
 Additional attributes can be placed in any order.
@@ -33,7 +33,7 @@ The following attributes are recognised by Talismane:
 * **lemma**: The lemma to assign to the token.
 * **lemmaType**: The only option is `originalLower`. As a lemma, assigns the originally matched text, brought to lowercase.
 
-For example, the following filter would replace all e-mail addresses by the word EmailAddress:
+For example, the following annotator would replace all e-mail addresses by the word EmailAddress:
 <pre>RegexTokenAnnotator	\b([\w.%-]+@[-.\w]+\.[A-Za-z]{2,4})\b	analysisText=EmailAddress lemma=EmailAddress</pre>
 
 Additional arguments are arbitrary and application specific attributes. For example:
