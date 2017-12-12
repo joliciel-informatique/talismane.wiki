@@ -36,14 +36,19 @@ You need three files:
 
 Unzip the file talismane-distribution-X.X.X-bin.zip, but not frenchLanguagePack-X.X.X.zip. Then copy the other two files into into the folder where talismane-distribution-X.X.X-bin.zip was unzipped.
 
-The command is then:
+The command for syntax parsing then:
 <pre>
 java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
 </pre>
 
+If you want to stop at pos-tagging, you can use:
+<pre>
+java -Xmx1G -Dconfig.file=talismane-fr-X.X.X.conf -jar talismane-core-X.X.X.jar --analyse --endModule=posTagger --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest.tal
+</pre>
+
 To see the full list of command-line options, type:
 <pre>
-java -jar talismane-core-X.X.X.jar
+java -jar talismane-core-X.X.X.jar --help
 </pre>
 
 The full configuration options available in the configuration file (indicated by the `-Dconfig.file` switch) can be found at:
