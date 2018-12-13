@@ -1,4 +1,6 @@
-Two options are possible when analysing French [Universal Dependencies](http://universaldependencies.org/).
+Starting at release 5.1.2, there are options are possible when analysing French [Universal Dependencies](http://universaldependencies.org/).
+
+First, download the latest release, language packs, and configuration files from: https://github.com/joliciel-informatique/talismane/releases
 
 ## Pure universal dependencies
 In this case, there are no compound postags. If "des" is analysed as `ADP+DET`, it will be split into two lines. If it is analysed as `DET`, it will remain a single line.
