@@ -1,6 +1,6 @@
 [[pics/TalismaneLogo300px.png]]
 
-This wiki is meant to provide additional information and how-tos for certain tasks imperfectly described in the [Talismane documentation](http://urieli.github.io/talismane/). Much more detailed information about Talismane can also be found in [Assaf Urieli](http://w3.erss.univ-tlse2.fr/index.jsp?perso=urieli)'s PhD thesis. Little by little, this wiki will become the primary source for Talismane documentation.
+This wiki is meant to provide additional information and how-tos for certain tasks imperfectly described in the [Talismane documentation](http://joliciel-informatique.github.io/talismane/). Much more detailed information about Talismane can also be found in Assaf Urieli's [PhD thesis](http://redac.univ-tlse2.fr/applications/talismane/biblio/URIELI-thesis-2013.pdf). Little by little, this wiki will become the primary source for Talismane documentation.
 
 <h2>Introduction</h2>
 <p>Talismane is a statistical transition-based dependency parser for natural languages, written in Java. Many aspects of Talismane's behaviour can be tuned via the available configuration parameters. Furthermore, Talismane is based on an open, modular architecture, enabling a more advanced user to easily replace and/or extend the various modules, and, if required, to explore and modify the source code. It is distributed under an <a href="http://www.gnu.org/licenses/agpl.html">AGPL open-source license</a> in order to encourage its non-commercial redistribution and adaptation.</p>
