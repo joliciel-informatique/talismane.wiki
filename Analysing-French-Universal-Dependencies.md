@@ -9,7 +9,7 @@ The configuration file you want (replacing with the latest version of Talismane)
 
 Use a command similar to :
 ```
-java -Xmx1G -jar -Dconfig.file=talismane-fr-ud-output-5.2.0.conf talismane-core-5.2.0.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest-ud.tal --logConfigFile=examples/conf/logback.xml
+java -Xmx2G -jar -Dconfig.file=talismane-fr-ud-output-5.2.0.conf talismane-core-5.2.0.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest-ud.tal --logConfigFile=examples/conf/logback.xml
 ```
 ## Universal dependencies + Compound PosTags
 You may prefer compound postags which are not part of the UD tagset: `ADP+DET` (for words like "du" and "aux") and `ADP+PRON` (for words like "duquel", "auxquelles").
@@ -18,6 +18,6 @@ The configuration file you want (replacing with the latest version of Talismane)
 
 Use a command similar to :
 ```
-java -Xmx1G -jar -Dconfig.file=talismane-fr-ud-5.2.0.conf talismane-core-5.2.0.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest-ud.tal --logConfigFile=examples/conf/logback.xml
+java -Xmx2G -jar -Dconfig.file=talismane-fr-ud-5.2.0.conf talismane-core-5.2.0.jar --analyse --sessionId=fr --encoding=UTF8 --inFile=data/frTest.txt --outFile=data/frTest-ud.tal --logConfigFile=examples/conf/logback.xml
 ```
 
